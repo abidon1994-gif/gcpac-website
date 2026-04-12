@@ -1,81 +1,116 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grace Centre Pentecostal Assembly</title>
-<link rel="stylesheet" href="style.css">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace Centre Pentecostal Assembly</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
-<header>
-    <div class="logo-area">
-        <img src="logo.png" class="logo">
-        <h2>GCPAC</h2>
-    </div>
+    <!-- NAVBAR -->
+    <header id="navbar">
+        <div class="logo">
+            <img src="logo.png" alt="GCPAC Logo">
+            <span>GCPAC</span>
+        </div>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#promise">Promise</a>
-        <a href="#sermons">Sermons</a>
-        <a href="#pastor">Pastor</a>
-        <a href="#events">Events</a>
-        <a href="#contact">Contact</a>
-    </nav>
-</header>
+        <nav id="navMenu">
+            <a href="#home">Home</a>
+            <a href="#about">Pastor</a>
+            <a href="#sermons">Sermons</a>
+            <a href="#ministries">Ministries</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-<section id="home" class="hero">
-    <div class="overlay">
-        <h1>Grace Centre Pentecostal Assembly</h1>
-        <p>Growing in Grace, Walking in Faith</p>
-        <button>Watch Sermons</button>
-    </div>
-</section>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    </header>
 
-<section id="promise" class="promise">
-    <h2>Monthly Promise</h2>
-    <p>“Peace be with you”</p>
-    <h3>John 20:19</h3>
-</section>
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="overlay">
+            <h1>Grace Centre Pentecostal Assembly</h1>
+            <p>Growing in Grace, Walking in Faith</p>
+            <button onclick="scrollToSection('sermons')">Watch Sermons</button>
+        </div>
+    </section>
 
-<section id="sermons" class="sermons">
-    <h2>Latest Sermons</h2>
-    <div class="video-grid">
-        <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=gracecentrepentecostalasse2421"></iframe>
-        <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=gracecentrepentecostalasse2421"></iframe>
-    </div>
-</section>
-
-<section id="pastor" class="pastor">
-    <img src="pastor.jpg">
-    <div>
-        <h2>Rev. J.S John</h2>
+    <!-- ABOUT / PASTOR -->
+    <section id="about" class="fade">
+        <h2>About Our Church</h2>
         <p>
-            Welcome to Grace Centre Pentecostal Assembly.
-            May the Lord bless you and your family abundantly.
+            Grace Centre Pentecostal Assembly Church & Trust is a Spirit-filled ministry
+            dedicated to preaching the Gospel and building lives through faith in Jesus Christ.
         </p>
-    </div>
-</section>
 
-<section id="events" class="events">
-    <h2>Upcoming Events</h2>
-    <div class="cards">
-        <div class="card">Sunday Worship<br>9:30 AM</div>
-        <div class="card">Youth Fellowship</div>
-        <div class="card">Prayer Meeting</div>
-    </div>
-</section>
+        <div class="pastor-section">
+            <img src="pastor.jpg" alt="Rev. J.S John" class="pastor-image">
 
-<section id="contact" class="contact">
-    <h2>Contact Us</h2>
-    <p>Subash Nagar, Pokhran Road No 2, Thane West</p>
-    <p>Sunday 9:30 AM – 12 PM</p>
-</section>
+            <div class="pastor-details">
+                <h3>Our Pastor</h3>
+                <p><strong>Rev. J.S John</strong></p>
+                <p>
+                    Rev. J.S John is the spiritual leader of Grace Centre Pentecostal Assembly.
+                    With a passion for God’s Word and a heart for people, he leads the church
+                    in worship, prayer, and faith-filled teaching.
+                </p>
+            </div>
+        </div>
+    </section>
 
-<footer>
-    © 2026 Grace Centre Pentecostal Assembly
-</footer>
+    <!-- SERMONS -->
+    <section id="sermons" class="fade">
+        <h2>Latest Sermons</h2>
+
+        <div class="video-grid">
+            <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=gracecentrepentecostalasse2421"></iframe>
+            <iframe src="https://www.youtube.com/embed?listType=user_uploads&list=gracecentrepentecostalasse2421"></iframe>
+        </div>
+    </section>
+
+    <!-- MINISTRIES -->
+    <section id="ministries" class="fade">
+        <h2>Our Ministries</h2>
+
+        <div class="cards">
+            <div class="card">Youth Ministry</div>
+            <div class="card">Prayer Ministry</div>
+            <div class="card">Worship Team</div>
+            <div class="card">Outreach Ministry</div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="fade">
+        <h2>Contact Us</h2>
+
+        <p>
+            Grace Centre Pentecostal Assembly<br>
+            Subash Nagar, Pokhran Road No 2, Thane West
+        </p>
+
+        <p>Sunday Service: 9:30 AM – 12:00 PM</p>
+
+        <iframe
+            src="https://maps.google.com/maps?q=Pokhran%20Road%202%20Thane&t=&z=13&ie=UTF8&iwloc=&output=embed">
+        </iframe>
+
+        <form>
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email">
+            <textarea name="message" placeholder="Prayer Request"></textarea>
+            <button type="submit">Send Request</button>
+        </form>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2026 Grace Centre Pentecostal Assembly Church & Trust</p>
+    </footer>
+
+    <script src="script.js"></script>
 
 </body>
 </html>
