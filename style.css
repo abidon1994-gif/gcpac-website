@@ -1,100 +1,235 @@
-body{
-    margin:0;
-    font-family:Poppins;
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
 }
 
-header{
-    display:flex;
-    justify-content:space-between;
-    padding:15px 30px;
-    background:#111;
-    color:white;
-    position:fixed;
-    width:100%;
+/* NAVBAR */
+header {
+    position: fixed;
+    width: 100%;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 20px;
+    z-index: 1000;
+    box-sizing: border-box;
 }
 
-nav a{
-    color:white;
-    margin:0 10px;
-    text-decoration:none;
+.logo {
+    display: flex;
+    align-items: center;
 }
 
-.logo{
-    width:50px;
-    border-radius:50%;
+.logo img {
+    height: 50px;
+    margin-right: 10px;
+    border-radius: 50%;
 }
 
-.hero{
-    height:100vh;
-    background:url('church-background.jpg') center/cover;
+nav {
+    display: flex;
 }
 
-.overlay{
-    height:100%;
-    background:rgba(0,0,0,0.6);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    align-items:center;
-    color:white;
+nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: 500;
 }
 
-.promise{
-    text-align:center;
-    padding:80px 20px;
-    background:gold;
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+    font-size: 24px;
 }
 
-.sermons{
-    padding:80px 20px;
-    text-align:center;
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url('church-background.jpg') center center/cover no-repeat;
 }
 
-.video-grid{
-    display:flex;
-    justify-content:center;
-    flex-wrap:wrap;
+.overlay {
+    background: rgba(0,0,0,0.55);
+    height: 100%;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding-top: 60px;
+    text-align: center;
 }
 
-.video-grid iframe{
-    width:400px;
-    height:250px;
-    margin:10px;
+.overlay h1 {
+    font-size: 42px;
+    margin-bottom: 10px;
 }
 
-.pastor{
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:80px 20px;
+.overlay p {
+    font-size: 20px;
+    margin-bottom: 20px;
 }
 
-.pastor img{
-    width:250px;
-    border-radius:20px;
-    margin-right:30px;
+.overlay button {
+    padding: 12px 24px;
+    background: gold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
 }
 
-.cards{
-    display:flex;
-    justify-content:center;
-    gap:20px;
+/* SECTIONS */
+section {
+    padding: 80px 20px;
+    text-align: center;
 }
 
-.card{
-    background:gold;
-    padding:20px;
-    border-radius:15px;
+/* PASTOR */
+.pastor-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 30px;
 }
 
-.contact{
-    text-align:center;
-    padding:80px 20px;
+.pastor-image {
+    width: 250px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
 }
 
-footer{
-    background:#111;
-    color:white;
-    text-align:center;
-    padding:20px;
+.pastor-details {
+    max-width: 500px;
+    text-align: left;
+}
+
+/* VIDEO GRID */
+.video-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.video-grid iframe {
+    width: 400px;
+    height: 250px;
+    margin: 10px;
+    border: none;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: linear-gradient(gold, white);
+    padding: 20px;
+    margin: 10px;
+    width: 200px;
+    border-radius: 15px;
+    transition: 0.3s;
+    font-weight: 600;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* FORM */
+form {
+    max-width: 400px;
+    margin: auto;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    box-sizing: border-box;
+}
+
+form button {
+    background: black;
+    color: white;
+    padding: 12px;
+    width: 100%;
+    border: none;
+}
+
+/* MAP */
+iframe {
+    width: 90%;
+    height: 300px;
+    margin: 20px 0;
+    border: none;
+}
+
+/* FOOTER */
+footer {
+    background: black;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+/* ANIMATION */
+.fade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1s;
+}
+
+.fade.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
+@media(max-width: 768px) {
+    nav {
+        display: none;
+        flex-direction: column;
+        background: black;
+        position: absolute;
+        top: 70px;
+        right: 0;
+        width: 200px;
+        padding: 10px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .video-grid iframe {
+        width: 90%;
+    }
+
+    .pastor-section {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .pastor-details {
+        text-align: center;
+    }
+
+    .overlay h1 {
+        font-size: 30px;
+    }
 }
